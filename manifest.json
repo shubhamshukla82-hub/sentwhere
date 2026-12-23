@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "SentWhere",
+  "version": "0.1.0",
+  "description": "See where each website sends your data, get warned about leaked passwords and tokens, and ask what happened. Stays on your device.",
+  "minimum_chrome_version": "138",
+  "permissions": ["webRequest", "storage", "sidePanel", "notifications"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "src/background.js", "type": "module" },
+  "action": { "default_title": "Open SentWhere" },
+  "side_panel": { "default_path": "panel.html" },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"
+  }
+}

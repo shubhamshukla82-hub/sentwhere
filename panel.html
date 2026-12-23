@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SentWhere</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <div id="welcome" hidden>
+    <img src="icons/128.png" alt="" width="56" height="56">
+    <h1>See where websites send your data</h1>
+    <p>To do that, SentWhere needs to watch the requests websites make while you browse.</p>
+    <h2>What it reads</h2>
+    <p>The addresses your browser contacts and what pages send, including forms and sign-in tokens, to spot leaks.</p>
+    <h2>What it keeps</h2>
+    <p>Site names, shortened addresses, times and warnings, for 7 days. Passwords, card numbers and email addresses it detects are never saved.</p>
+    <p>Sign-in tokens are held in memory so you can inspect them, and are gone when you close the browser. You can turn this off in Tokens.</p>
+    <h2>Who gets it</h2>
+    <p>Nobody. Everything stays on this device. There is no account, server or analytics.</p>
+    <button id="agree" class="primary wide" type="button">Agree and start</button>
+    <p class="muted">Nothing is recorded until you agree. You can pause or delete everything at any time.</p>
+  </div>
+  <div id="app" hidden>
+  <header>
+    <img src="icons/48.png" alt="" width="24" height="24">
+    <h1>SentWhere</h1>
+    <button id="pause" class="quiet" type="button">Pause</button>
+  </header>
+  <nav role="tablist" aria-label="Views">
+    <button role="tab" id="t-site" aria-controls="site" aria-selected="true">This site</button>
+    <button role="tab" id="t-history" aria-controls="history" aria-selected="false" tabindex="-1">History</button>
+    <button role="tab" id="t-tokens" aria-controls="tokens" aria-selected="false" tabindex="-1">Tokens</button>
+    <button role="tab" id="t-ask" aria-controls="ask" aria-selected="false" tabindex="-1">Ask</button>
+  </nav>
+  <main>
+    <section id="site" role="tabpanel" aria-labelledby="t-site"></section>
+
+    <section id="history" role="tabpanel" aria-labelledby="t-history" hidden>
+      <input id="filter" type="search" placeholder="Filter by site or address" aria-label="Filter history">
+      <label class="check"><input id="only-other" type="checkbox"> Only requests to other sites</label>
+      <p id="history-count" class="muted"></p>
+      <div id="rows"></div>
+    </section>
+
+    <section id="tokens" role="tabpanel" aria-labelledby="t-tokens" hidden>
+      <p class="muted">Sign-in tokens seen since the browser opened. They stay in memory on this device and are gone when you close the browser.</p>
+      <label class="check"><input id="keep-tokens" type="checkbox"> Collect tokens for review</label>
+      <div id="token-list"></div>
+      <button id="open-debugger" class="wide" type="button">Paste a token to inspect</button>
+    </section>
+
+    <section id="ask" role="tabpanel" aria-labelledby="t-ask" hidden>
+      <div class="scope" role="group" aria-label="What to ask about">
+        <button id="scope-site" type="button" aria-pressed="true">This site</button>
+        <button id="scope-all" type="button" aria-pressed="false">Everything today</button>
+      </div>
+      <div id="chat" aria-live="polite"></div>
+      <div id="chips">
+        <button type="button">What just happened?</button>
+        <button type="button">Did a password leak?</button>
+        <button type="button">Who got my data?</button>
+        <button type="button">What should I do?</button>
+      </div>
+      <form id="ask-form">
+        <input id="question" maxlength="500" autocomplete="off" placeholder="Ask what happened" aria-label="Your question">
+        <button type="submit">Ask</button>
+      </form>
+      <div id="ai-status" class="muted">Checking for on-device AI…</div>
+    </section>
+  </main>
+  <footer>
+    <span>Kept on this device for 7 days</span>
+    <button id="clear" class="quiet" type="button">Delete all data</button>
+  </footer>
+  </div>
+  <script type="module" src="panel.js"></script>
+</body>
+</html>
